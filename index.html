@@ -98,11 +98,11 @@ dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:
 .tripadvisor{--c:#34E0A1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/tripadvisor.svg)}
 #msg{position:fixed;z-index:11;left:16px;right:16px;bottom:84px;max-width:528px;margin:auto;background:var(--ink);color:var(--bg);padding:12px;border-radius:10px;text-align:center}
 #decor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#decor[hidden]{display:none}
-.hx{position:absolute;width:min(62vw,340px);filter:url(#nowhite);opacity:.16}.hx.a{top:90px;right:-18%}.hx.b{bottom:40px;left:-20%}
+.hx{position:absolute;width:min(62vw,340px);opacity:.26}.hx.a{top:90px;right:-18%}.hx.b{bottom:40px;left:-20%}
 #matr{position:absolute;right:0;bottom:64px;width:96px;opacity:.28}
 @media(min-width:1100px){#matr{width:210px;right:calc((100% - 640px)/4 - 105px);bottom:90px;opacity:.85}}
 </style></head><body><div id="decor" aria-hidden="true">
-<img class="hx a" src="https://gasimzadakh.github.io/Barin-Menu/decor.webp" alt=""><img class="hx b" src="https://gasimzadakh.github.io/Barin-Menu/decor-mirror.webp" alt="">
+<img class="hx a" data-src="https://gasimzadakh.github.io/Barin-Menu/decor.webp" alt=""><img class="hx b" data-src="https://gasimzadakh.github.io/Barin-Menu/decor-mirror.webp" alt="">
 <svg id="matr" viewBox="-20 -110 240 540"><defs><symbol id="doll" viewBox="0 0 200 320">
 <path d="M100 8C62 8 48 40 48 74c0 22 7 34 12 44C34 140 14 180 14 226c0 52 34 86 86 86s86-34 86-86c0-46-20-86-46-108 5-10 12-22 12-44 0-34-14-66-52-66Z" fill="#a8231c" stroke="#C6A15B" stroke-width="4"/>
 <circle cx="100" cy="76" r="38" fill="#f6dcc0"/>
@@ -118,7 +118,6 @@ dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:
 <g fill="#d8342a"><circle cx="92" cy="262" r="6"/><circle cx="106" cy="266" r="6"/><circle cx="100" cy="276" r="6"/></g>
 </symbol><clipPath id="up"><rect x="0" y="0" width="200" height="170"/></clipPath><clipPath id="down"><rect x="0" y="170" width="200" height="150"/></clipPath></defs>
 <g id="m3"><use href="#doll" width="200" height="320"/></g><g id="m2"><g id="t2"><use href="#doll" width="200" height="320" clip-path="url(#up)"/></g><g id="b2"><use href="#doll" width="200" height="320" clip-path="url(#down)"/></g></g><g id="m1"><g id="t1"><use href="#doll" width="200" height="320" clip-path="url(#up)"/></g><g id="b1"><use href="#doll" width="200" height="320" clip-path="url(#down)"/></g></g></svg>
-<svg width="0" height="0"><filter id="nowhite" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 7.3"/></filter></svg>
 </div>
 <main>
 <header><div id="acct"></div><img src="logo.png" alt="Barin Restaurant"><button id="lang"></button></header>
@@ -280,6 +279,13 @@ function renderInfo(){const L=I[S.lang],n=S.lang==="ru"?0:1,today=iso(new Date()
 $("book").addEventListener("submit",e=>{e.preventDefault();e.stopPropagation();
  const d=$("bd").value.split("-").reverse().join(".");
  open("https://wa.me/994505598955?text="+encodeURIComponent(I[S.lang].msg($("bn").value.trim(),d,$("bt").value,$("bc").value)),"_blank","noopener")});
+// Белый фон узоров убираем на canvas: SVG-фильтр для картинок iPhone не поддерживает.
+document.querySelectorAll(".hx").forEach(img=>{const s=new Image();s.crossOrigin="anonymous";
+ s.onload=()=>{const c=document.createElement("canvas");c.width=s.naturalWidth;c.height=s.naturalHeight;
+  const x=c.getContext("2d");x.drawImage(s,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+  for(let i=0;i<p.length;i+=4)p[i+3]=Math.max(0,Math.min(255,7.3*255-3*(p[i]+p[i+1]+p[i+2])));
+  x.putImageData(d,0,0);img.src=c.toDataURL()};
+ s.src=img.dataset.src});
 // Матрёшка раскрывается по мере прокрутки: сначала большая, потом средняя, внутри — маленькая.
 const clamp=v=>Math.min(1,Math.max(0,v));
 function matr(){const max=document.documentElement.scrollHeight-innerHeight,p=matchMedia("(prefers-reduced-motion:reduce)").matches||max<=0?0:clamp(scrollY/max);
