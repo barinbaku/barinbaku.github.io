@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Barin">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest">
+<title>Barin — программа лояльности</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arsenal+SC:wght@400;700&family=Lora:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#141210;--card:#1e1b17;--ink:#FAF7F0;--gold:#C6A15B;--line:#C6A15B55;--head:"Lora",Georgia,serif;--font:"Arsenal SC","Lora",Georgia,serif}
+:root:lang(az){--font:"Lora",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--font)}
+main{max-width:560px;margin:auto;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start}
+header img{width:128px;height:128px;grid-column:2}header button{justify-self:end;font-size:14px;padding:6px 10px}
+h2{font:700 20px/1.3 var(--head);color:var(--gold);margin:24px 0 8px}.box h2{margin-top:0;text-align:center}
+button,input,select{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.p{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input,select{width:100%;margin:4px 0 10px;background:var(--bg)}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:8px}legend{padding:0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:4px 0 12px}.check input{width:auto;margin:4px 0 0}
+nav{display:flex;gap:8px;margin:16px 0}nav button{flex:1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+#app .box.pass{border-left:3px solid var(--gold);padding-left:12px}
+.big{font:700 56px/1.2 var(--head);color:var(--gold)}
+.box b{font-family:var(--head);color:var(--gold)}
+small{color:var(--gold)}
+progress{display:block;width:100%;height:10px;margin-top:10px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--bg)}progress::-webkit-progress-bar{background:var(--bg)}progress::-webkit-progress-value{background:var(--gold)}progress::-moz-progress-bar{background:var(--gold)}
+main{padding-bottom:96px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+button,.btn{transition:transform .15s,box-shadow .2s}button:active,.btn:active{transform:scale(.96)}
+button.p:not(:disabled):hover,.btn:hover{transform:translateY(-2px)}
+progress::-webkit-progress-value{transition:width .8s}
+.btn{display:block;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);background:var(--card)}
+.btn.p{background:var(--gold);color:var(--bg);font-weight:700}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}.two input{min-width:0;padding-inline:8px}
+#bar[hidden]{display:none}
+#bar{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#141210ee;border-top:1px solid var(--line)}
+#bar .btn{flex:1;max-width:172px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;padding-inline:6px;font-size:15px}#bar .ic{margin-right:2px}
+
+/* ---------- вид: афиша, а не карточки ---------- */
+html{scroll-behavior:smooth}body{overflow-x:hidden}
+main{max-width:640px;padding:0 20px 110px}
+button,input,select,.btn{border-radius:2px}
+header{padding:10px 0}header img{width:88px;height:88px}
+header button{background:#141210aa;backdrop-filter:blur(6px)}
+#hero{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+h1{padding-top:12px!important;position:relative;z-index:2;font:700 clamp(54px,17vw,128px)/.94 var(--head);text-transform:uppercase;letter-spacing:-.02em;margin:0 auto;max-width:1100px;padding:0 20px}
+h1 span{display:block;overflow:hidden;padding-bottom:.04em}h1 i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) i{color:transparent;-webkit-text-stroke:1.5px var(--gold);padding-left:.6em;animation-delay:.14s}
+h1 span:nth-child(3) i{color:var(--gold);animation-delay:.28s}
+@keyframes rise{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
+.marquee{width:100vw;margin:22px 0 26px calc(50% - 50vw);overflow:hidden;border-block:1px solid var(--line);white-space:nowrap;transform:rotate(-2deg) scale(1.02);background:var(--gold);color:var(--bg)}
+.marquee div{display:inline-block;padding:10px 0;font:700 18px var(--head);animation:run 28s linear infinite}
+.marquee b::after{content:"✦";margin:0 18px}
+@keyframes run{to{transform:translateX(-50%)}}
+section{margin-top:56px}
+section>h2{font-size:clamp(34px,9vw,52px);line-height:1;color:var(--ink);margin:0 0 20px}
+section>h2::after{content:"";display:block;height:2px;width:0;background:var(--gold);margin-top:12px;transition:width 1s .2s}
+section.in>h2::after{width:96px}
+.ev{border-top:1px solid var(--line);transition:padding .3s,background .3s}
+.ev summary{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}.ev summary::-webkit-details-marker{display:none}
+.ev summary::after{content:"+";font:400 32px var(--head);color:var(--gold);transition:transform .25s}.ev[open] summary::after{transform:rotate(45deg)}
+.ev .info{padding:0 0 18px 98px;animation:up .35s ease both}.ev .info p{font:700 18px/1.35 var(--head);margin:0 0 10px}.ev .info p span{display:block;font:14px var(--font);color:var(--gold)}
+.ev.now summary::after,.ev.now .info p span{color:var(--bg)}.ev.now .info .p{background:var(--bg);color:var(--gold)}
+.ev:hover{padding-left:10px;background:#C6A15B12}
+.ev time{font:700 48px/1 var(--head);color:var(--gold);text-align:center}.ev time small{display:block;font:14px var(--font);color:var(--ink)}
+.ev p{margin:0;font:700 19px/1.3 var(--head)}.ev p small{display:block;font:16px var(--font)}
+.ev.now{background:var(--gold);color:var(--bg);padding-inline:12px}.ev.now time,.ev.now time small,.ev.now small{color:var(--bg)}
+.tag{display:inline-block;font:700 13px var(--font);text-transform:uppercase;animation:blink 1.6s ease-in-out infinite}.tag::before{content:"● "}
+@keyframes blink{50%{opacity:.35}}
+.in .ev{animation:side .6s ease both;animation-delay:calc(var(--n)*70ms)}
+@keyframes side{from{opacity:0;transform:translateX(-40px)}}
+#book,#app .box:not(.pass){border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding-inline:0}
+#book h2{text-align:left;font-size:34px;color:var(--ink)}#book .p,#join .p{width:100%;padding:14px}
+.about{font:400 24px/1.5 var(--head);margin:0}
+.addr{font:700 clamp(26px,7vw,36px)/1.2 var(--head);margin:0 0 6px}.tel{color:var(--gold)!important;font-size:24px}
+.links{display:block;margin-top:18px}.links .btn{display:flex;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0;text-align:left}
+.links .btn::after{content:"↗";margin-left:auto;color:var(--gold);transition:transform .25s}.links .btn:hover::after{transform:translate(4px,-4px)}
+.me{padding:4px 0 8px}.me p{margin:0}.me .who{font:700 28px var(--head)}.me .big{font-size:96px;line-height:1.1;margin-right:8px}
+#app>*{animation:up .5s ease both}#app.still>*{animation:none}
+@media(prefers-reduced-motion:reduce){.marquee div{transform:none}}
+header>*{grid-row:1}header #lang{grid-column:3}#acct{grid-column:1;justify-self:start;position:relative;min-width:0}
+#acct button,#acct summary{font:14px var(--font);padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;cursor:pointer}
+#acct summary{list-style:none;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis}#acct summary::-webkit-details-marker{display:none}#acct summary::after{content:" ▾";color:var(--gold)}
+#acct details>button{position:absolute;top:calc(100% + 6px);left:0;z-index:12;min-width:120px;border-color:var(--gold)}
+.bday{font:700 22px var(--head)}
+.map{display:block;width:100%;height:280px;border:1px solid var(--line);margin:16px 0 8px}.nav2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#install{display:block;margin:0 auto 14px;padding:12px 22px;font-size:17px}
+dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:1px solid var(--gold);padding:20px}dialog::backdrop{background:#000b}dialog li{margin-bottom:10px}dialog h2{margin-top:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
+.ic{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.instagram{--c:#E4405F;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/instagram.svg)}
+.whatsapp{--c:#25D366;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/whatsapp.svg)}
+.google{--c:#4285F4;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/google.svg)}
+.tripadvisor{--c:#34E0A1;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/tripadvisor.svg)}
+#msg{position:fixed;z-index:11;left:16px;right:16px;bottom:84px;max-width:528px;margin:auto;background:var(--ink);color:var(--bg);padding:12px;border-radius:10px;text-align:center}
+#decor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#decor[hidden]{display:none}
+.hx{position:absolute;width:min(62vw,340px);filter:url(#nowhite);opacity:.16}.hx.a{top:90px;right:-18%}.hx.b{bottom:40px;left:-20%}
+#matr{position:absolute;right:0;bottom:64px;width:96px;opacity:.28}
+@media(min-width:1100px){#matr{width:210px;right:calc((100% - 640px)/4 - 105px);bottom:90px;opacity:.85}}
+</style></head><body><div id="decor" aria-hidden="true">
+<img class="hx a" src="https://gasimzadakh.github.io/Barin-Menu/decor.webp" alt=""><img class="hx b" src="https://gasimzadakh.github.io/Barin-Menu/decor-mirror.webp" alt="">
+<svg id="matr" viewBox="-20 -110 240 540"><defs><symbol id="doll" viewBox="0 0 200 320">
+<path d="M100 8C62 8 48 40 48 74c0 22 7 34 12 44C34 140 14 180 14 226c0 52 34 86 86 86s86-34 86-86c0-46-20-86-46-108 5-10 12-22 12-44 0-34-14-66-52-66Z" fill="#a8231c" stroke="#C6A15B" stroke-width="4"/>
+<circle cx="100" cy="76" r="38" fill="#f6dcc0"/>
+<path d="M63 74c2-28 20-36 37-36s35 8 37 36c-14-6-28-14-37-26-9 12-23 20-37 26Z" fill="#3b2313"/>
+<path d="M76 72q8-7 16 0M108 72q8-7 16 0" fill="none" stroke="#3b2313" stroke-width="3" stroke-linecap="round"/>
+<circle cx="84" cy="79" r="4" fill="#23150c"/><circle cx="116" cy="79" r="4" fill="#23150c"/>
+<circle cx="74" cy="92" r="7" fill="#e4736a"/><circle cx="126" cy="92" r="7" fill="#e4736a"/>
+<path d="M90 96q10 10 20 0q-10-4-20 0Z" fill="#b5211b"/>
+<path d="M100 122l-30-8 8 28 22-14 22 14 8-28Z" fill="#C6A15B"/>
+<path d="M100 134c-34 0-54 42-54 86 0 40 22 70 54 70s54-30 54-70c0-44-20-86-54-86Z" fill="#17140f" stroke="#C6A15B" stroke-width="3"/>
+<g transform="translate(100 214)"><g fill="#d8342a"><ellipse rx="10" ry="19" cy="-21"/><ellipse rx="10" ry="19" cy="-21" transform="rotate(72)"/><ellipse rx="10" ry="19" cy="-21" transform="rotate(144)"/><ellipse rx="10" ry="19" cy="-21" transform="rotate(216)"/><ellipse rx="10" ry="19" cy="-21" transform="rotate(288)"/></g><circle r="11" fill="#e8b93c"/></g>
+<path d="M62 250q20 2 30 20M138 250q-20 2-30 20M70 176q6 14 22 14M130 176q-6 14-22 14" fill="none" stroke="#e8b93c" stroke-width="5" stroke-linecap="round"/>
+<g fill="#d8342a"><circle cx="92" cy="262" r="6"/><circle cx="106" cy="266" r="6"/><circle cx="100" cy="276" r="6"/></g>
+</symbol><clipPath id="up"><rect x="0" y="0" width="200" height="170"/></clipPath><clipPath id="down"><rect x="0" y="170" width="200" height="150"/></clipPath></defs>
+<g id="m3"><use href="#doll" width="200" height="320"/></g><g id="m2"><g id="t2"><use href="#doll" width="200" height="320" clip-path="url(#up)"/></g><g id="b2"><use href="#doll" width="200" height="320" clip-path="url(#down)"/></g></g><g id="m1"><g id="t1"><use href="#doll" width="200" height="320" clip-path="url(#up)"/></g><g id="b1"><use href="#doll" width="200" height="320" clip-path="url(#down)"/></g></g></svg>
+<svg width="0" height="0"><filter id="nowhite" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 7.3"/></filter></svg>
+</div>
+<main>
+<header><div id="acct"></div><img src="logo.png" alt="Barin Restaurant"><button id="lang"></button></header>
+<div id="hero">
+ <button type="button" id="install" class="p" data-t="install"></button>
+ <h1 id="h1"></h1>
+ <div class="marquee" aria-hidden="true"><div id="run"></div></div>
+</div>
+<div id="app"></div>
+<div id="info">
+ <section id="events" class="reveal"></section>
+ <section class="reveal">
+  <form class="box" id="book"><h2 data-t="book"></h2>
+   <label><span data-t="bname"></span><input id="bn" required maxlength="40"></label>
+   <div class="two"><label><span data-t="bdate"></span><input id="bd" type="date" required></label><label><span data-t="btime"></span><input id="bt" type="time" value="20:00" required></label></div>
+   <label><span data-t="bcount"></span><input id="bc" type="number" min="1" max="200" value="2" required></label>
+   <button class="p" data-t="bsend"></button><p><small data-t="bnote"></small></p>
+  </form>
+ </section>
+ <section class="reveal"><h2 data-t="menuT"></h2><a class="btn p" href="https://gasimzadakh.github.io/Barin-Menu/" target="_blank" rel="noopener" data-t="menu"></a></section>
+ <section class="reveal"><h2 data-t="aboutT"></h2><p class="about" data-t="about"></p></section>
+ <section class="reveal"><h2 data-t="contacts"></h2>
+  <p class="addr" data-t="addr"></p><div><a class="tel" href="tel:+994505598955">+994 50 559 89 55</a></div>
+  <iframe class="map" title="Barin на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Barin+Restaurant+Samad+Vurgun+23+Baku&z=17&output=embed"></iframe>
+  <div class="nav2"><a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=Barin+Restaurant+Samad+Vurgun+23+Baku" target="_blank" rel="noopener" data-t="route"></a><a class="btn" href="https://waze.com/ul?q=Barin+Restaurant+Samad+Vurgun+23+Baku&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+  <div class="links">
+   <a class="btn" href="https://www.instagram.com/barin_baku/" target="_blank" rel="noopener"><i class="ic instagram"></i>Instagram</a>
+   <a class="btn" href="https://wa.me/994505598955" target="_blank" rel="noopener"><i class="ic whatsapp"></i>WhatsApp</a>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Barin+Restaurant+Samad+Vurgun+23+Baku" target="_blank" rel="noopener"><i class="ic google"></i>Google Maps</a>
+   <a class="btn" href="https://www.tripadvisor.com/Restaurant_Review-g293934-d12174711-Reviews-Barin-Baku_Absheron_Region.html" target="_blank" rel="noopener"><i class="ic tripadvisor"></i>TripAdvisor</a>
+  </div>
+ </section>
+</div>
+</main>
+<dialog id="how"><h2 data-t="install"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol><form method="dialog"><button class="p" data-t="ok"></button></form></dialog>
+<div id="bar"><a class="btn" href="tel:+994505598955">📞 <span data-t="call"></span></a><a class="btn" href="https://wa.me/994505598955" target="_blank" rel="noopener"><i class="ic whatsapp"></i>WhatsApp</a><a class="btn p" id="barBook" target="_blank" rel="noopener" data-t="bookShort"></a></div><div id="msg" role="status" hidden></div>
+<script>
+// Publishable-ключ предназначен для сайта: доступ ограничивают правила в базе (supabase/schema.sql).
+const API="https://hzxchdmynmcwskwkpodv.supabase.co",KEY="sb_publishable_x_7rGF7h2DAxACNp_qkurA_QsZ9Z_L5";
+const T={
+ru:{g:"Гость",s:"Персонал",other:"Azərbaycanca",login:"Вход",reg:"Регистрация",enter:"Войти",register:"Зарегистрироваться",name:"Имя",phone:"Телефон",pin:"PIN-код (4 цифры)",dob:"Дата рождения",month:"Месяц",day:"День",year:"Год",months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],consent:"Я согласен(на), что Barin хранит моё имя, телефон и дату рождения для программы лояльности.",inDays:"через {n} дн.",bdToday:"сегодня! 🎉",pts:"баллов",card:"Номер карты",show:"Назовите номер официанту. 5% от чека возвращается баллами.",next:"Баллов до следующей награды: {n}",all:"Все награды доступны",bd:"Скидка 10% ко дню рождения",bdNow:"Ваша праздничная неделя! Покажите официанту паспорт и получите скидку 10%.",bdLater:"Действует 3 дня до, в день рождения и 3 дня после. Нужно показать паспорт.",bdGive:"Паспорт проверен, скидка дана",rw:"Награды",need:"не хватает",ask:"Чтобы получить награду, попросите официанта.",hist:"История",empty:"Пока пусто. Баллы появятся после первого чека.",rec:"Чек",out:"Выйти",email:"Эл. почта",password:"Пароль",find:"Номер карты или телефон",search:"Найти гостя",amount:"Сумма чека, ₼",check:"Номер чека",add:"Начислить баллы",give:"Выдать",reset:"Задать новый PIN",done:"Готово",refresh:"Обновить",
+e:{exists:"Этот номер уже зарегистрирован. Войдите.",wrong:"Неверный номер или PIN-код.",locked:"Слишком много попыток. Подождите 15 минут.",consent:"Нужно согласие на хранение данных.",bad:"Проверьте введённые данные.",duplicate:"Этот чек уже проведён.",not_enough:"Не хватает баллов.",not_now:"Сейчас скидка ко дню рождения недоступна.",already:"Скидка в этом году уже использована.",nf:"Гость не найден.",staff:"Вход не удался или нет прав персонала.",net:"Нет связи с сервером. Попробуйте ещё раз."}},
+az:{g:"Qonaq",s:"Heyət",other:"Русский",login:"Daxil ol",reg:"Qeydiyyat",enter:"Daxil ol",register:"Qeydiyyatdan keç",name:"Ad",phone:"Telefon",pin:"PIN-kod (4 rəqəm)",dob:"Doğum tarixi",month:"Ay",day:"Gün",year:"İl",months:["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"],consent:"Barin-in adımı, telefonumu və doğum tariximi loyallıq proqramı üçün saxlamasına razıyam.",inDays:"{n} gün sonra",bdToday:"bu gün! 🎉",pts:"bal",card:"Kart nömrəsi",show:"Nömrəni ofisianta deyin. Çekin 5%-i bal kimi qayıdır.",next:"Növbəti hədiyyəyə qədər: {n} bal",all:"Bütün hədiyyələr əlçatandır",bd:"Ad gününə 10% endirim",bdNow:"Bayram həftənizdir! Pasportunuzu ofisianta göstərin və 10% endirim alın.",bdLater:"Ad günündən 3 gün əvvəl, həmin gün və 3 gün sonra qüvvədədir. Pasport göstərmək lazımdır.",bdGive:"Pasport yoxlanıldı, endirim verildi",rw:"Hədiyyələr",need:"çatmır",ask:"Hədiyyəni almaq üçün ofisianta müraciət edin.",hist:"Tarixçə",empty:"Hələ boşdur. Ballar ilk çekdən sonra görünəcək.",rec:"Çek",out:"Çıxış",email:"E-poçt",password:"Parol",find:"Kart nömrəsi və ya telefon",search:"Qonağı tap",amount:"Çekin məbləği, ₼",check:"Çek nömrəsi",add:"Bal əlavə et",give:"Ver",reset:"Yeni PIN təyin et",done:"Hazırdır",refresh:"Yenilə",
+e:{exists:"Bu nömrə artıq qeydiyyatdadır. Daxil olun.",wrong:"Nömrə və ya PIN-kod səhvdir.",locked:"Çox sayda cəhd. 15 dəqiqə gözləyin.",consent:"Məlumatların saxlanmasına razılıq lazımdır.",bad:"Daxil edilən məlumatı yoxlayın.",duplicate:"Bu çek artıq daxil edilib.",not_enough:"Bal çatmır.",not_now:"Ad günü endirimi hazırda əlçatan deyil.",already:"Bu il endirimdən artıq istifadə olunub.",nf:"Qonaq tapılmadı.",staff:"Giriş alınmadı və ya heyət hüququ yoxdur.",net:"Serverlə əlaqə yoxdur. Yenidən cəhd edin."}}};
+const store=(k,v,s)=>{try{s=s||localStorage;if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch{}return null};
+const session=(k,v)=>{try{return store(k,v,sessionStorage)}catch{return null}};
+const S={lang:store("barin-lang")||"ru",tab:session("barin-staff")?"s":"g",mode:"reg",token:store("barin-token"),staff:session("barin-staff"),me:null,found:null};
+const $=i=>document.getElementById(i),t=()=>T[S.lang];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const digits=s=>s.replace(/\D/g,"");
+let timer;function say(m){$("msg").textContent=m;$("msg").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("msg").hidden=true,3500)}
+const err=k=>say(t().e[k]||t().e.net);
+async function call(path,body,staff){
+ const r=await fetch(API+path,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",...(staff&&{"x-staff-token":staff})},body:JSON.stringify(body)});
+ const text=await r.text(),data=text?JSON.parse(text):null;
+ if(!r.ok)throw Object.assign(new Error("api"),{status:r.status,code:data&&data.message});
+ return data}
+const rpc=(fn,args,staff)=>call("/rest/v1/rpc/"+fn,args,staff);
+const setToken=v=>{S.token=v;store("barin-token",v)};
+const setStaff=v=>{S.staff=v;session("barin-staff",v)};
+async function loadMe(){if(!S.token){S.me=null;return}S.me=await rpc("my_card",{p_token:S.token});if(!S.me)setToken(null)}
+
+const rewardName=r=>esc(S.lang==="ru"?r.name_ru:r.name_az);
+const card=u=>`<div class="me"><p class="who">${esc(u.name)}</p><p><span class="big">${+u.balance}</span> ${t().pts}</p><small>${t().card}: ${u.id}</small></div>`;
+const progress=u=>{const b=+u.balance,n=(u.rewards||[]).find(r=>+r.cost>b);if(!n)return `<div class="box">${t().all}</div>`;const left=Math.round((n.cost-b)*100)/100;
+ return `<div class="box">${t().next.replace("{n}",`<b>${left}</b>`)}<br><small>${rewardName(n)}</small><progress max="${+n.cost}" value="${Math.max(0,b)}"></progress></div>`};
+// «5 марта 1995 · через 63 дн.»
+function when(iso){if(!iso)return "";const L=t(),[y,m,d]=iso.split("-").map(Number),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ let next=new Date(today.getFullYear(),m-1,d);if(next<today)next=new Date(today.getFullYear()+1,m-1,d);
+ const days=Math.round((next-today)/864e5),date=S.lang==="ru"?new Date(2000,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long"}):`${d} ${L.months[m-1].toLowerCase()}`;
+ return `<span class="bday">${date} ${y}</span> · ${days?L.inDays.replace("{n}",days):L.bdToday}<br>`}
+const birthday=(u,staff)=>`<div class="box row${u.gift_available?" pass":""}"><span><b>🎂 ${t().bd}</b><br>${when(u.birthday)}<small>${u.gift_available?t().bdNow:t().bdLater}</small></span>${staff?`<button class="p" id="gift" ${u.gift_available?"":"disabled"}>${t().bdGive}</button>`:""}</div>`;
+const rewards=(u,staff)=>`<h2>${t().rw}</h2>`+(u.rewards||[]).map(r=>{const miss=Math.round((r.cost-u.balance)*100)/100;return `<div class="box row"><span>${rewardName(r)}<br><small>${+r.cost} ${t().pts}${miss>0?` · ${t().need} ${miss}`:""}</small></span>${staff?`<button class="p" data-give="${+r.id}" ${miss>0?"disabled":""}>${t().give}</button>`:""}</div>`}).join("");
+const history=u=>`<h2>${t().hist}</h2>`+(u.history.length?u.history.map(x=>{const r=(u.rewards||[]).find(r=>r.id===x.reward_id);
+ const what=x.gift_year?t().bd:x.reward_id?(r?rewardName(r):""):`${t().rec} ${esc(x.receipt_no)} · ${+x.amount} ₼`;
+ return `<div class="box row"><span>${what}<br><small>${new Date(x.created_at).toLocaleDateString("ru-RU")}</small></span><b>${x.gift_year?"−10%":(x.points>0?"+":"")+Number(x.points)}</b></div>`}).join(""):`<p><small>${t().empty}</small></p>`);
+
+const field=(id,label,attrs)=>`<label>${label}<input id="${id}" required ${attrs}></label>`;
+const pinAttrs='type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"';
+function joinForm(){const L=t(),r=S.mode==="reg";
+ return `<nav><button id="mIn" class="${r?"":"p"}">${L.login}</button><button id="mReg" class="${r?"p":""}">${L.reg}</button></nav><form class="box" id="join"><h2>${r?L.reg:L.login}</h2>${r?field("name",L.name,'maxlength="40" autocomplete="given-name"'):""}${field("phone",L.phone,`type="${r?"tel":"text"}" placeholder="+994 50 123 45 67" autocomplete="tel"`)}<label>${L.pin}<input id="pin" ${r?"required "+pinAttrs:'type="password" inputmode="numeric" autocomplete="off"'}></label>${r?`<fieldset><legend>${L.dob}</legend><label>${L.month}<select id="month" required><option value="">—</option>${L.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select></label>${field("day",L.day,'type="number" min="1" max="31"')}${field("year",L.year,`type="number" min="1900" max="${new Date().getFullYear()}"`)}</fieldset><label class="check"><input id="consent" type="checkbox" required><span>${L.consent}</span></label>`:""}<button class="p">${r?L.register:L.enter}</button></form>`}
+function staffView(){const L=t(),f=S.found;
+ return `<h2>${L.s}</h2><form class="box" id="find">${field("q",L.find,"")}<button class="p">${L.search}</button></form>`+(f?card(f)+progress(f)+birthday(f,1)+`<form class="box" id="add">${field("amt",L.amount,'type="number" min="0.01" max="10000" step="0.01"')}${field("chk",L.check,'maxlength="20"')}<button class="p">${L.add}</button></form>`+rewards(f,1)+history(f)+`<form class="box" id="newpin">${field("npin",L.pin,pinAttrs)}<button>${L.reset}</button></form>`:"")+`<button id="sout">${L.out}</button>`}
+let last;
+function render(){const L=t(),me=S.me;document.documentElement.lang=S.lang;
+ $("lang").textContent=L.other;
+ // имя вошедшего гостя подставляется в бронь; вписанное вручную не трогаем
+ const bn=$("bn");if(bn.value===bn.defaultValue){bn.value=bn.defaultValue=me?me.name:""}
+ const who=S.tab==="s"?L.s:me&&me.name;
+ $("acct").innerHTML=who?`<details><summary>👤 ${esc(who)}</summary><button id="${S.tab==="s"?"sout":"out"}2">${L.out}</button></details>`:`<button id="signin">${L.login}</button>`;
+ $("info").hidden=$("bar").hidden=$("hero").hidden=$("decor").hidden=S.tab==="s";
+ const view=S.tab+(S.me?"card":S.mode)+S.lang;$("app").classList.toggle("still",view===last);last=view;
+ $("app").innerHTML=S.tab==="s"?staffView()
+  :me?card(me)+progress(me)+birthday(me)+`<p><small>${L.show}</small></p>`+rewards(me)+`<p><small>${L.ask}</small></p>`+history(me)+`<div class="row"><button id="refresh">${L.refresh}</button><button id="out">${L.out}</button></div>`
+  :joinForm()}
+
+// Ответ базы на действие персонала: либо обновлённая карта, либо {error}.
+function apply(res){if(res&&res.error)return err(res.error);S.found=res;render();say(t().done)}
+let busy=false;
+async function run(work){if(busy)return;busy=true;
+ try{await work()}catch(e){if(S.tab==="s"&&(e.status===401||e.status===403||e.code==="not_staff")){setStaff(null);S.found=null;S.tab="g";render();err("staff")}else err("net")}
+ finally{busy=false}}
+document.addEventListener("submit",e=>{if(e.target.method==="dialog")return;e.preventDefault();const id=e.target.id;run(async()=>{
+ if(id==="join"){const typed=$("phone").value.trim(),pin=$("pin").value;
+  if(S.mode==="in"&&/\p{L}/u.test(typed)){const res=await rpc("staff_login",{p_login:typed,p_password:pin});
+   if(res.error)return err(res.error);setStaff(res.token);S.tab="s";S.found=null;render();return}
+  const p="+"+digits(typed);let res;if(!/^[0-9]{4}$/.test(pin))return err("bad");
+  if(S.mode==="in")res=await rpc("login",{p_phone:p,p_pin:pin});
+  else{const y=+$("year").value,m=+$("month").value,d=+$("day").value,dt=new Date(y,m-1,d);
+   if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d||dt>new Date())return err("bad");
+   res=await rpc("register",{p_name:$("name").value,p_phone:p,p_pin:pin,p_dob:`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`,p_consent:$("consent").checked})}
+  if(res.error)return err(res.error);setToken(res.token);await loadMe();render()}
+ if(id==="find"){const res=await rpc("staff_find",{p_query:$("q").value},S.staff);S.found=res;render();if(!res)err("nf")}
+ if(id==="add")apply(await rpc("staff_add_receipt",{p_guest:S.found.id,p_amount:+$("amt").value,p_receipt:$("chk").value},S.staff));
+ if(id==="newpin"){if(!await rpc("staff_reset_pin",{p_guest:S.found.id,p_pin:$("npin").value},S.staff))return err("bad");e.target.reset();say(t().done)}
+})});
+// у персонала в пароле есть буквы — переключаем клавиатуру
+document.addEventListener("input",e=>{if(e.target.id==="phone"&&S.mode==="in")$("pin").inputMode=/\p{L}/u.test(e.target.value)?"text":"numeric"});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("form"))return;
+ if(b.id==="lang"){S.lang=S.lang==="ru"?"az":"ru";store("barin-lang",S.lang);render();renderInfo()}
+ else if(b.id==="mIn"||b.id==="mReg"){S.mode=b.id==="mIn"?"in":"reg";render()}
+ else if(b.id==="refresh")run(async()=>{await loadMe();render()});
+ else if(b.dataset.day){$("bd").value=b.dataset.day;$("book").scrollIntoView({behavior:"smooth"});$("bn").focus({preventScroll:true})}
+ else if(b.id==="install"){prompt_?(prompt_.prompt(),prompt_=null):$("how").showModal()}
+ else if(b.id==="signin"){S.mode="in";render();$("app").scrollIntoView({behavior:"smooth"});$("phone").focus({preventScroll:true})}
+ else if(b.id==="out"||b.id==="out2")run(async()=>{const tk=S.token;setToken(null);S.me=null;render();await rpc("logout",{p_token:tk})});
+ else if(b.id==="sout"||b.id==="sout2")run(async()=>{const tk=S.staff;setStaff(null);S.found=null;S.tab="g";render();await rpc("staff_logout",{p_token:tk});await loadMe();render()});
+ else if(b.id==="gift")run(async()=>apply(await rpc("staff_gift",{p_guest:S.found.id},S.staff)));
+ else if(b.dataset.give)run(async()=>apply(await rpc("staff_redeem",{p_guest:S.found.id,p_reward:+b.dataset.give},S.staff)))});
+
+// Android ставит сам по нажатию; на iPhone такого нет, поэтому показываем подсказку.
+let prompt_;addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
+if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)$("install").remove();
+// ---------- информация о ресторане ----------
+const I={
+ru:{head:["Кухня","Музыка","Шоу"],install:"📲 Установить на телефон",s1:"Откройте сайт в Safari и нажмите «Поделиться» (квадрат со стрелкой вверх).",s2:"Выберите «На экран „Домой“».",s3:"Нажмите «Добавить». Значок Barin появится на рабочем столе.",ok:"Понятно",route:"Проложить маршрут",start:"Начало шоу-программы",rSing:"Поёт",rDj:"За пультом",rShow:"Шоу",loto:"Ведёт Тоня. Пойте любимые хиты, зачёркивайте песни в карточке и выигрывайте подарки и призы.",ask2:"Подробности уточняйте по телефону +994 50 559 89 55.",bookDay:"Забронировать на этот вечер",events:"Афиша",run:["Живая музыка","Караоке","Караоке-лото","DJ-шоу","Шоу-балет","Тематические вечера","Дни рождения","Корпоративы"],today:"Сегодня",girls:"Рождественский девичник",book:"Забронировать стол",bookShort:"Бронь",hello:"Здравствуйте! Хочу забронировать стол.",call:"Позвонить",bname:"Ваше имя",bdate:"Дата",btime:"Время",bcount:"Гостей",bsend:"Отправить в WhatsApp",bnote:"Откроется WhatsApp с готовым сообщением. Бронь действует после ответа ресторана.",msg:(n,d,h,c)=>`Здравствуйте! Хочу забронировать стол.\nИмя: ${n}\nДата: ${d}\nВремя: ${h}\nГостей: ${c}`,menuT:"Меню",menu:"Открыть меню",aboutT:"О ресторане",about:"Barin — ресторан в центре Баку: русская и азербайджанская кухня, живая музыка, артисты и шоу-программа по вечерам.",contacts:"Контакты",addr:"Баку, ул. Самеда Вургуна, 23"},
+az:{head:["Mətbəx","Musiqi","Şou"],install:"📲 Telefona quraşdır",s1:"Saytı Safari-də açın və «Paylaş» düyməsinə basın (yuxarı oxlu kvadrat).",s2:"«Ana ekrana əlavə et» seçin.",s3:"«Əlavə et» basın. Barin ikonu ekranda görünəcək.",ok:"Aydındır",route:"Marşrut qurun",start:"Şou-proqramın başlanğıcı",rSing:"Oxuyur",rDj:"DJ pultunda",rShow:"Şou",loto:"Aparıcı Tonya. Sevimli mahnıları oxuyun, kartda mahnıların üstündən xətt çəkin, hədiyyə və mükafatlar qazanın.",ask2:"Ətraflı məlumat üçün: +994 50 559 89 55.",bookDay:"Bu axşama yer sifariş edin",events:"Afişa",run:["Canlı musiqi","Karaoke","Karaoke-loto","DJ-şou","Şou-balet","Tematik axşamlar","Ad günləri","Korporativlər"],today:"Bu gün",girls:"Milad qızlar gecəsi",book:"Masa sifariş edin",bookShort:"Rezerv",hello:"Salam! Masa sifariş etmək istəyirəm.",call:"Zəng edin",bname:"Adınız",bdate:"Tarix",btime:"Saat",bcount:"Qonaq sayı",bsend:"WhatsApp-a göndər",bnote:"Hazır mesajla WhatsApp açılacaq. Rezerv restoran cavab verdikdən sonra təsdiqlənir.",msg:(n,d,h,c)=>`Salam! Masa sifariş etmək istəyirəm.\nAd: ${n}\nTarix: ${d}\nSaat: ${h}\nQonaq sayı: ${c}`,menuT:"Menyu",menu:"Menyunu açın",aboutT:"Restoran haqqında",about:"Barin — Bakının mərkəzində restoran: rus və Azərbaycan mətbəxi, canlı musiqi, axşamlar müğənnilər və şou-proqram.",contacts:"Əlaqə",addr:"Bakı, Səməd Vurğun küçəsi, 23"}};
+// Программа из texts/Barin_lineup_1-10_yanvar.txt. Прошедшие дни скрываются сами.
+const A={sabir:["Сабир Алиев","Sabir Əliyev"],marat:["Марат Сулейманзаде","Marat Süleymanzadə"],igg:["Иггита","İggita"],shahin:["Эль Шахин и группа «Эль Банд»","El Şahin və «El Band» qrupu"],murad:["Мурад Гаджиев","Murad Hacıyev"],huseyn:["Гусейн Абдуллаев","Hüseyn Abdullayev"],riz:["DJ Riz","DJ Riz"],a1:["шоу-балет «А1»","«A1» şou-baleti"],old:["шоу-балет «Олд Баку»","«Old Baku» şou-baleti"],loto:["Караоке-лото с Тоней","Tonya ilə karaoke-loto"]};
+const EVENTS=[[1,"sabir riz a1"],[2,"marat riz a1"],[3,"igg riz old"],[4,"shahin riz a1"],[5,"murad riz old"],[6,"igg riz"],[7,"girls"],[8,"loto"],[9,"huseyn riz a1"],[10,"igg riz old"]].map(([d,a])=>[`2027-01-${String(d).padStart(2,"0")}`,a.split(" ")]);
+// Детали вечера: из лайнапа и объявлений. Шоу-программа всегда начинается в 20:00.
+function detail(a,n,L){
+ const start=`<p><span>${L.start}</span>20:00</p>`;
+ if(a[0]==="girls")return start+`<p>${L.ask2}</p>`;
+ if(a[0]==="loto")return start+`<p>${L.loto}</p>`;
+ return start+a.map(k=>`<p><span>${k==="riz"?L.rDj:k==="a1"||k==="old"?L.rShow:L.rSing}</span>${A[k][n]}</p>`).join("")}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function renderInfo(){const L=I[S.lang],n=S.lang==="ru"?0:1,today=iso(new Date());
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
+ $("bd").min=today;
+ $("barBook").href="https://wa.me/994505598955?text="+encodeURIComponent(L.hello);
+ const list=EVENTS.filter(e=>e[0]>=today);
+ $("h1").innerHTML=L.head.map(w=>`<span><i>${w}</i></span>`).join("");
+ const names=L.run.map(w=>`<b>${w}</b>`).join("").repeat(2);
+ $("run").innerHTML=names+names;
+ $("events").innerHTML=list.length?`<h2>${L.events}</h2>`+list.map(([d,a],i)=>{const m=S.lang==="ru"?new Date(d+"T12:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long"}).split(" ")[1]:T.az.months[+d.slice(5,7)-1].toLowerCase();
+  const who=a.map(k=>k==="girls"?L.girls:A[k][n]);
+  return `<details class="ev${d===today?" now":""}" style="--n:${i}"><summary><time datetime="${d}">${+d.slice(8)}<small>${m}</small></time><p>${d===today?`<span class="tag">${L.today}</span><br>`:""}${who[0]}<small>${who.slice(1).join(" · ")}</small></p></summary><div class="info">${detail(a,n,L)}<button type="button" class="p" data-day="${d}">${L.bookDay}</button></div></details>`}).join(""):""}
+$("book").addEventListener("submit",e=>{e.preventDefault();e.stopPropagation();
+ const d=$("bd").value.split("-").reverse().join(".");
+ open("https://wa.me/994505598955?text="+encodeURIComponent(I[S.lang].msg($("bn").value.trim(),d,$("bt").value,$("bc").value)),"_blank","noopener")});
+// Матрёшка раскрывается по мере прокрутки: сначала большая, потом средняя, внутри — маленькая.
+const clamp=v=>Math.min(1,Math.max(0,v));
+function matr(){const max=document.documentElement.scrollHeight-innerHeight,p=matchMedia("(prefers-reduced-motion:reduce)").matches||max<=0?0:clamp(scrollY/max);
+ const a=clamp(p*2.2),b=clamp((p-.5)*2.2),put=(id,y,s,o)=>{const e=$(id);e.setAttribute("transform",`translate(${100*(1-s)} ${y+200*(1-s)}) scale(${s})`);e.style.opacity=o};
+ put("t1",-120*a,1,1-a*.75);put("b1",105*a,1,1-a*.75);
+ put("m2",0,.62+.26*a,clamp(a*3));put("t2",-120*b,1,1-b*.75);put("b2",105*b,1,1-b*.75);
+ put("m3",0,.4+.34*b,clamp(b*3))}
+addEventListener("scroll",()=>requestAnimationFrame(matr),{passive:true});addEventListener("resize",matr);
+const seen=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");seen.unobserve(x.target)}}),{threshold:.05});
+document.querySelectorAll(".reveal").forEach(e=>seen.observe(e));
+render();renderInfo();matr();run(async()=>{await loadMe();render()});
+</script></body></html>
