@@ -73,8 +73,8 @@ section.in>h2::after{width:96px}
 @keyframes blink{50%{opacity:.35}}
 .in .ev{animation:side .6s ease both;animation-delay:calc(var(--n)*70ms)}
 @keyframes side{from{opacity:0;transform:translateX(-40px)}}
-#book,#app .box:not(.pass){border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding-inline:0}
-#book h2{text-align:left;font-size:34px;color:var(--ink)}#book .p,#join .p{width:100%;padding:14px}
+#book,#banq,#app .box:not(.pass){border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding-inline:0}
+#book h2,#banq h2{text-align:left;font-size:34px;color:var(--ink)}#book .p,#banq .p,#join .p{width:100%;padding:14px}
 .about{font:400 24px/1.5 var(--head);margin:0}
 .addr{font:700 clamp(26px,7vw,36px)/1.2 var(--head);margin:0 0 6px}.tel{color:var(--gold)!important;font-size:24px}
 .links{display:block;margin-top:18px}.links .btn{display:flex;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0;text-align:left}
@@ -90,6 +90,9 @@ header>*{grid-row:1}header #lang{grid-column:3}#acct{grid-column:1;justify-self:
 .map{display:block;width:100%;height:280px;border:1px solid var(--line);margin:16px 0 8px}.nav2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 #install{display:block;margin:0 auto 14px;padding:12px 22px;font-size:17px}
 dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:1px solid var(--gold);padding:20px}dialog::backdrop{background:#000b}dialog li{margin-bottom:10px}dialog h2{margin-top:0}
+.qrbox{display:flex;align-items:center;gap:16px;margin:8px 0}.qr{width:148px;height:148px;flex:none}
+.lv{list-style:none;display:flex;gap:6px;padding:0;margin:10px 0}.lv li{flex:1;border-top:3px solid var(--line);padding-top:6px;font:700 17px var(--head);opacity:.55}.lv small{display:block;font:14px var(--font)}.lv .past{border-color:var(--gold)}.lv .on{border-color:var(--gold);color:var(--gold);opacity:1}
+.rev{display:flex;align-items:center;justify-content:center;margin-top:12px}.rev .ic{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
 .ic{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px;background:var(--c);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .instagram{--c:#E4405F;--i:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/instagram.svg)}
@@ -137,12 +140,22 @@ dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:
    <button class="p" data-t="bsend"></button><p><small data-t="bnote"></small></p>
   </form>
  </section>
+ <section class="reveal">
+  <form class="box" id="banq"><h2 data-t="banqT"></h2>
+   <label><span data-t="bname"></span><input id="qn" required maxlength="40"></label>
+   <label><span data-t="occ"></span><select id="qo" required></select></label>
+   <div class="two"><label><span data-t="bdate"></span><input id="qd" type="date" required></label><label><span data-t="bcount"></span><input id="qc" type="number" min="1" max="500" required></label></div>
+   <label><span data-t="wish"></span><input id="qw" maxlength="200"></label>
+   <button class="p" data-t="bsend"></button><p><small data-t="banqN"></small></p>
+  </form>
+ </section>
  <section class="reveal"><h2 data-t="menuT"></h2><a class="btn p" href="https://gasimzadakh.github.io/Barin-Menu/" target="_blank" rel="noopener" data-t="menu"></a></section>
  <section class="reveal"><h2 data-t="aboutT"></h2><p class="about" data-t="about"></p></section>
+ <section class="reveal"><h2 data-t="revT"></h2><p class="about" data-t="revP"></p><a class="btn p rev" href="https://search.google.com/local/writereview?placeid=ChIJI-2D4RJ9MEARIlk88zVX66o" target="_blank" rel="noopener"><i class="ic google"></i><span data-t="revB"></span></a></section>
  <section class="reveal"><h2 data-t="contacts"></h2>
   <p class="addr" data-t="addr"></p><div><a class="tel" href="tel:+994505598955">+994 50 559 89 55</a></div>
   <iframe class="map" title="Barin на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Barin+Restaurant+Samad+Vurgun+23+Baku&z=17&output=embed"></iframe>
-  <div class="nav2"><a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=Barin+Restaurant+Samad+Vurgun+23+Baku" target="_blank" rel="noopener" data-t="route"></a><a class="btn" href="https://waze.com/ul?q=Barin+Restaurant+Samad+Vurgun+23+Baku&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
+  <div class="nav2"><a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=Barin+Restaurant+Samad+Vurgun+23+Baku" target="_blank" rel="noopener" data-t="route"></a><a class="btn" href="https://waze.com/ul?ll=40.375324,49.8408297&navigate=yes" target="_blank" rel="noopener">Waze</a></div>
   <div class="links">
    <a class="btn" href="https://www.instagram.com/barin_baku/" target="_blank" rel="noopener"><i class="ic instagram"></i>Instagram</a>
    <a class="btn" href="https://wa.me/994505598955" target="_blank" rel="noopener"><i class="ic whatsapp"></i>WhatsApp</a>
@@ -158,13 +171,12 @@ dialog{max-width:min(420px,90vw);background:var(--card);color:var(--ink);border:
 // Publishable-ключ предназначен для сайта: доступ ограничивают правила в базе (supabase/schema.sql).
 const API="https://hzxchdmynmcwskwkpodv.supabase.co",KEY="sb_publishable_x_7rGF7h2DAxACNp_qkurA_QsZ9Z_L5";
 const T={
-ru:{g:"Гость",s:"Персонал",other:"Azərbaycanca",login:"Вход",reg:"Регистрация",enter:"Войти",register:"Зарегистрироваться",name:"Имя",phone:"Телефон",pin:"PIN-код (4 цифры)",dob:"Дата рождения",month:"Месяц",day:"День",year:"Год",months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],consent:"Я согласен(на), что Barin хранит моё имя, телефон и дату рождения для программы лояльности.",inDays:"через {n} дн.",bdToday:"сегодня! 🎉",pts:"баллов",card:"Номер карты",show:"Назовите номер официанту. 5% от чека возвращается баллами.",next:"Баллов до следующей награды: {n}",all:"Все награды доступны",bd:"Скидка 10% ко дню рождения",bdNow:"Ваша праздничная неделя! Покажите официанту паспорт и получите скидку 10%.",bdLater:"Действует 3 дня до, в день рождения и 3 дня после. Нужно показать паспорт.",bdGive:"Паспорт проверен, скидка дана",rw:"Награды",need:"не хватает",ask:"Чтобы получить награду, попросите официанта.",hist:"История",empty:"Пока пусто. Баллы появятся после первого чека.",rec:"Чек",out:"Выйти",email:"Эл. почта",password:"Пароль",find:"Номер карты или телефон",search:"Найти гостя",amount:"Сумма чека, ₼",check:"Номер чека",add:"Начислить баллы",give:"Выдать",reset:"Задать новый PIN",done:"Готово",refresh:"Обновить",
+ru:{g:"Гость",s:"Персонал",other:"Azərbaycanca",login:"Вход",reg:"Регистрация",enter:"Войти",register:"Зарегистрироваться",name:"Имя",phone:"Телефон",pin:"PIN-код (4 цифры)",dob:"Дата рождения",month:"Месяц",day:"День",year:"Год",months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],consent:"Я согласен(на), что Barin хранит моё имя, телефон и дату рождения для программы лояльности.",inDays:"через {n} дн.",bdToday:"сегодня! 🎉",pts:"баллов",card:"Номер карты",thanks:"Спасибо за визит! Как вам вечер?",qr:"Покажите этот код официанту",status:"Ваш статус",toNext:"До статуса «{s}» осталось чеков на {n} ₼",top:"У вас высший статус",show:"Покажите QR-код или назовите номер официанту. {p}% от чека возвращается баллами.",next:"Баллов до следующей награды: {n}",all:"Все награды доступны",bd:"Скидка 10% ко дню рождения",bdNow:"Ваша праздничная неделя! Покажите официанту паспорт и получите скидку 10%.",bdLater:"Действует 3 дня до, в день рождения и 3 дня после. Нужно показать паспорт.",bdGive:"Паспорт проверен, скидка дана",rw:"Награды",need:"не хватает",ask:"Чтобы получить награду, попросите официанта.",hist:"История",empty:"Пока пусто. Баллы появятся после первого чека.",rec:"Чек",out:"Выйти",email:"Эл. почта",password:"Пароль",find:"Номер карты или телефон",search:"Найти гостя",amount:"Сумма чека, ₼",check:"Номер чека",add:"Начислить баллы",give:"Выдать",reset:"Задать новый PIN",done:"Готово",refresh:"Обновить",
 e:{exists:"Этот номер уже зарегистрирован. Войдите.",wrong:"Неверный номер или PIN-код.",locked:"Слишком много попыток. Подождите 15 минут.",consent:"Нужно согласие на хранение данных.",bad:"Проверьте введённые данные.",duplicate:"Этот чек уже проведён.",not_enough:"Не хватает баллов.",not_now:"Сейчас скидка ко дню рождения недоступна.",already:"Скидка в этом году уже использована.",nf:"Гость не найден.",staff:"Вход не удался или нет прав персонала.",net:"Нет связи с сервером. Попробуйте ещё раз."}},
-az:{g:"Qonaq",s:"Heyət",other:"Русский",login:"Daxil ol",reg:"Qeydiyyat",enter:"Daxil ol",register:"Qeydiyyatdan keç",name:"Ad",phone:"Telefon",pin:"PIN-kod (4 rəqəm)",dob:"Doğum tarixi",month:"Ay",day:"Gün",year:"İl",months:["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"],consent:"Barin-in adımı, telefonumu və doğum tariximi loyallıq proqramı üçün saxlamasına razıyam.",inDays:"{n} gün sonra",bdToday:"bu gün! 🎉",pts:"bal",card:"Kart nömrəsi",show:"Nömrəni ofisianta deyin. Çekin 5%-i bal kimi qayıdır.",next:"Növbəti hədiyyəyə qədər: {n} bal",all:"Bütün hədiyyələr əlçatandır",bd:"Ad gününə 10% endirim",bdNow:"Bayram həftənizdir! Pasportunuzu ofisianta göstərin və 10% endirim alın.",bdLater:"Ad günündən 3 gün əvvəl, həmin gün və 3 gün sonra qüvvədədir. Pasport göstərmək lazımdır.",bdGive:"Pasport yoxlanıldı, endirim verildi",rw:"Hədiyyələr",need:"çatmır",ask:"Hədiyyəni almaq üçün ofisianta müraciət edin.",hist:"Tarixçə",empty:"Hələ boşdur. Ballar ilk çekdən sonra görünəcək.",rec:"Çek",out:"Çıxış",email:"E-poçt",password:"Parol",find:"Kart nömrəsi və ya telefon",search:"Qonağı tap",amount:"Çekin məbləği, ₼",check:"Çek nömrəsi",add:"Bal əlavə et",give:"Ver",reset:"Yeni PIN təyin et",done:"Hazırdır",refresh:"Yenilə",
+az:{g:"Qonaq",s:"Heyət",other:"Русский",login:"Daxil ol",reg:"Qeydiyyat",enter:"Daxil ol",register:"Qeydiyyatdan keç",name:"Ad",phone:"Telefon",pin:"PIN-kod (4 rəqəm)",dob:"Doğum tarixi",month:"Ay",day:"Gün",year:"İl",months:["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"],consent:"Barin-in adımı, telefonumu və doğum tariximi loyallıq proqramı üçün saxlamasına razıyam.",inDays:"{n} gün sonra",bdToday:"bu gün! 🎉",pts:"bal",card:"Kart nömrəsi",thanks:"Ziyarətiniz üçün təşəkkürlər! Axşam necə keçdi?",qr:"Bu kodu ofisianta göstərin",status:"Statusunuz",toNext:"«{s}» statusuna qədər: {n} ₼ çek",top:"Ən yüksək statusunuz var",show:"QR-kodu göstərin və ya nömrəni ofisianta deyin. Çekin {p}%-i bal kimi qayıdır.",next:"Növbəti hədiyyəyə qədər: {n} bal",all:"Bütün hədiyyələr əlçatandır",bd:"Ad gününə 10% endirim",bdNow:"Bayram həftənizdir! Pasportunuzu ofisianta göstərin və 10% endirim alın.",bdLater:"Ad günündən 3 gün əvvəl, həmin gün və 3 gün sonra qüvvədədir. Pasport göstərmək lazımdır.",bdGive:"Pasport yoxlanıldı, endirim verildi",rw:"Hədiyyələr",need:"çatmır",ask:"Hədiyyəni almaq üçün ofisianta müraciət edin.",hist:"Tarixçə",empty:"Hələ boşdur. Ballar ilk çekdən sonra görünəcək.",rec:"Çek",out:"Çıxış",email:"E-poçt",password:"Parol",find:"Kart nömrəsi və ya telefon",search:"Qonağı tap",amount:"Çekin məbləği, ₼",check:"Çek nömrəsi",add:"Bal əlavə et",give:"Ver",reset:"Yeni PIN təyin et",done:"Hazırdır",refresh:"Yenilə",
 e:{exists:"Bu nömrə artıq qeydiyyatdadır. Daxil olun.",wrong:"Nömrə və ya PIN-kod səhvdir.",locked:"Çox sayda cəhd. 15 dəqiqə gözləyin.",consent:"Məlumatların saxlanmasına razılıq lazımdır.",bad:"Daxil edilən məlumatı yoxlayın.",duplicate:"Bu çek artıq daxil edilib.",not_enough:"Bal çatmır.",not_now:"Ad günü endirimi hazırda əlçatan deyil.",already:"Bu il endirimdən artıq istifadə olunub.",nf:"Qonaq tapılmadı.",staff:"Giriş alınmadı və ya heyət hüququ yoxdur.",net:"Serverlə əlaqə yoxdur. Yenidən cəhd edin."}}};
-const store=(k,v,s)=>{try{s=s||localStorage;if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch{}return null};
-const session=(k,v)=>{try{return store(k,v,sessionStorage)}catch{return null}};
-const S={lang:store("barin-lang")||"ru",tab:session("barin-staff")?"s":"g",mode:"reg",token:store("barin-token"),staff:session("barin-staff"),me:null,found:null};
+const store=(k,v)=>{try{const s=localStorage;if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch{}return null};
+const S={lang:store("barin-lang")||"ru",tab:store("barin-staff")?"s":"g",mode:"reg",token:store("barin-token"),staff:store("barin-staff"),me:null,found:null};
 const $=i=>document.getElementById(i),t=()=>T[S.lang];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const digits=s=>s.replace(/\D/g,"");
@@ -177,10 +189,35 @@ async function call(path,body,staff){
  return data}
 const rpc=(fn,args,staff)=>call("/rest/v1/rpc/"+fn,args,staff);
 const setToken=v=>{S.token=v;store("barin-token",v)};
-const setStaff=v=>{S.staff=v;session("barin-staff",v)};
+const setStaff=v=>{S.staff=v;store("barin-staff",v)};
 async function loadMe(){if(!S.token){S.me=null;return}S.me=await rpc("my_card",{p_token:S.token});if(!S.me)setToken(null)}
 
 const rewardName=r=>esc(S.lang==="ru"?r.name_ru:r.name_az);
+// QR версии 3-L (до 53 байт) без библиотек: ссылка на карту гостя.
+function qr(text){
+ const data=[...new TextEncoder().encode(text)],n=29;if(data.length>53)return "";
+ let bits="0100"+data.length.toString(2).padStart(8,"0")+data.map(b=>b.toString(2).padStart(8,"0")).join("")+"0000";
+ bits=bits.padEnd(Math.ceil(bits.length/8)*8,"0");
+ const cw=bits.match(/.{8}/g).slice(0,55).map(b=>parseInt(b,2));for(let i=0;cw.length<55;i++)cw.push(i%2?17:236);
+ const E=[],G=[];for(let i=0,x=1;i<255;i++){E[i]=x;G[x]=i;x<<=1;if(x>255)x^=285}
+ const mul=(a,b)=>a&&b?E[(G[a]+G[b])%255]:0;
+ let gen=[1];for(let i=0;i<15;i++){const g=[...gen,0];gen.forEach((c,j)=>g[j+1]^=mul(c,E[i]));gen=g}
+ const ec=[...cw,...Array(15).fill(0)];for(let i=0;i<55;i++){const f=ec[i];gen.forEach((c,j)=>ec[i+j]^=mul(c,f))}
+ const stream=[...cw,...ec.slice(55)].map(b=>b.toString(2).padStart(8,"0")).join("");
+ const m=Array.from({length:n},()=>Array(n).fill(null));
+ const sq=(r,c,s)=>{for(let y=-1;y<=s;y++)for(let x=-1;x<=s;x++){const R=r+y,C=c+x;if(R<0||C<0||R>=n||C>=n)continue;const k=Math.max(Math.abs(y-(s-1)/2),Math.abs(x-(s-1)/2));m[R][C]=s===7?+(k<2||k===3):+(k!==1)}};
+ sq(0,0,7);sq(0,n-7,7);sq(n-7,0,7);
+ for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)m[22+y][22+x]=+(Math.max(Math.abs(y),Math.abs(x))!==1);
+ for(let i=8;i<n-8;i++)m[6][i]=m[i][6]=+(i%2===0);
+ const f=[..."111011111000100"].map(Number),a=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+ f.forEach((b,i)=>{m[a[i][0]][a[i][1]]=b;i<7?m[n-1-i][8]=b:m[8][n-15+i]=b});m[n-8][8]=1;
+ let k=0,up=true;for(let c=n-1;c>0;c-=2){if(c===6)c--;for(let i=0;i<n;i++){const r=up?n-1-i:i;for(const C of [c,c-1])if(m[r][C]===null)m[r][C]=+(stream[k++]||0)^+((r+C)%2===0)}up=!up}
+ return `<svg class="qr" viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="QR"><path fill="#FAF7F0" d="M-4-4h37v37h-37z"/><path fill="#141210" d="${m.map((r,y)=>r.map((v,x)=>v?`M${x} ${y}h1v1h-1z`:"").join("")).join("")}"/></svg>`}
+const qrCard=u=>{const c=qr(location.href.split(/[?#]/)[0]+"#g="+u.id);return c?`<div class="qrbox">${c}<small>${t().qr}</small></div>`:""};
+// Статус гостя: уровни и сумма чеков приходят из базы.
+const percent=u=>{const l=(u.levels||[]).filter(l=>+u.spent>=+l.min_spent).pop();return l?+l.percent:5};
+function status(u){const ls=u.levels||[];if(!ls.length)return "";const L=t(),nm=l=>esc(S.lang==="ru"?l.name_ru:l.name_az),cur=ls.filter(l=>+u.spent>=+l.min_spent).length-1,nx=ls[cur+1];
+ return `<div class="box"><b>${L.status}</b><ol class="lv">${ls.map((l,i)=>`<li class="${i===cur?"on":i<cur?"past":""}">${nm(l)}<small>${+l.percent}%</small></li>`).join("")}</ol><small>${nx?L.toNext.replace("{s}",nm(nx)).replace("{n}",Math.ceil(nx.min_spent-u.spent)):L.top}</small></div>`}
 const card=u=>`<div class="me"><p class="who">${esc(u.name)}</p><p><span class="big">${+u.balance}</span> ${t().pts}</p><small>${t().card}: ${u.id}</small></div>`;
 const progress=u=>{const b=+u.balance,n=(u.rewards||[]).find(r=>+r.cost>b);if(!n)return `<div class="box">${t().all}</div>`;const left=Math.round((n.cost-b)*100)/100;
  return `<div class="box">${t().next.replace("{n}",`<b>${left}</b>`)}<br><small>${rewardName(n)}</small><progress max="${+n.cost}" value="${Math.max(0,b)}"></progress></div>`};
@@ -195,27 +232,31 @@ const history=u=>`<h2>${t().hist}</h2>`+(u.history.length?u.history.map(x=>{cons
  const what=x.gift_year?t().bd:x.reward_id?(r?rewardName(r):""):`${t().rec} ${esc(x.receipt_no)} · ${+x.amount} ₼`;
  return `<div class="box row"><span>${what}<br><small>${new Date(x.created_at).toLocaleDateString("ru-RU")}</small></span><b>${x.gift_year?"−10%":(x.points>0?"+":"")+Number(x.points)}</b></div>`}).join(""):`<p><small>${t().empty}</small></p>`);
 
+const review=u=>{const r=u.history.find(x=>x.receipt_no);return r&&Date.now()-new Date(r.created_at)<7*864e5?`<div class="box"><b>${t().thanks}</b><br><a class="btn p rev" href="https://search.google.com/local/writereview?placeid=ChIJI-2D4RJ9MEARIlk88zVX66o" target="_blank" rel="noopener"><i class="ic google"></i>${I[S.lang].revB}</a></div>`:""};
 const field=(id,label,attrs)=>`<label>${label}<input id="${id}" required ${attrs}></label>`;
 const pinAttrs='type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"';
 function joinForm(){const L=t(),r=S.mode==="reg";
  return `<nav><button id="mIn" class="${r?"":"p"}">${L.login}</button><button id="mReg" class="${r?"p":""}">${L.reg}</button></nav><form class="box" id="join"><h2>${r?L.reg:L.login}</h2>${r?field("name",L.name,'maxlength="40" autocomplete="given-name"'):""}${field("phone",L.phone,`type="${r?"tel":"text"}" placeholder="+994 50 123 45 67" autocomplete="tel"`)}<label>${L.pin}<input id="pin" ${r?"required "+pinAttrs:'type="password" inputmode="numeric" autocomplete="off"'}></label>${r?`<fieldset><legend>${L.dob}</legend><label>${L.month}<select id="month" required><option value="">—</option>${L.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select></label>${field("day",L.day,'type="number" min="1" max="31"')}${field("year",L.year,`type="number" min="1900" max="${new Date().getFullYear()}"`)}</fieldset><label class="check"><input id="consent" type="checkbox" required><span>${L.consent}</span></label>`:""}<button class="p">${r?L.register:L.enter}</button></form>`}
 function staffView(){const L=t(),f=S.found;
- return `<h2>${L.s}</h2><form class="box" id="find">${field("q",L.find,"")}<button class="p">${L.search}</button></form>`+(f?card(f)+progress(f)+birthday(f,1)+`<form class="box" id="add">${field("amt",L.amount,'type="number" min="0.01" max="10000" step="0.01"')}${field("chk",L.check,'maxlength="20"')}<button class="p">${L.add}</button></form>`+rewards(f,1)+history(f)+`<form class="box" id="newpin">${field("npin",L.pin,pinAttrs)}<button>${L.reset}</button></form>`:"")+`<button id="sout">${L.out}</button>`}
+ return `<h2>${L.s}</h2><form class="box" id="find">${field("q",L.find,"")}<button class="p">${L.search}</button></form>`+(f?card(f)+status(f)+progress(f)+birthday(f,1)+`<form class="box" id="add">${field("amt",L.amount,'type="number" min="0.01" max="10000" step="0.01"')}${field("chk",L.check,'maxlength="20"')}<button class="p">${L.add}</button></form>`+rewards(f,1)+history(f)+`<form class="box" id="newpin">${field("npin",L.pin,pinAttrs)}<button>${L.reset}</button></form>`:"")+`<button id="sout">${L.out}</button>`}
 let last;
 function render(){const L=t(),me=S.me;document.documentElement.lang=S.lang;
  $("lang").textContent=L.other;
  // имя вошедшего гостя подставляется в бронь; вписанное вручную не трогаем
- const bn=$("bn");if(bn.value===bn.defaultValue){bn.value=bn.defaultValue=me?me.name:""}
+ for(const i of [$("bn"),$("qn")])if(i.value===i.defaultValue)i.value=i.defaultValue=me?me.name:"";
  const who=S.tab==="s"?L.s:me&&me.name;
  $("acct").innerHTML=who?`<details><summary>👤 ${esc(who)}</summary><button id="${S.tab==="s"?"sout":"out"}2">${L.out}</button></details>`:`<button id="signin">${L.login}</button>`;
  $("info").hidden=$("bar").hidden=$("hero").hidden=$("decor").hidden=S.tab==="s";
  const view=S.tab+(S.me?"card":S.mode)+S.lang;$("app").classList.toggle("still",view===last);last=view;
  $("app").innerHTML=S.tab==="s"?staffView()
-  :me?card(me)+progress(me)+birthday(me)+`<p><small>${L.show}</small></p>`+rewards(me)+`<p><small>${L.ask}</small></p>`+history(me)+`<div class="row"><button id="refresh">${L.refresh}</button><button id="out">${L.out}</button></div>`
+  :me?card(me)+qrCard(me)+`<p><small>${L.show.replace("{p}",percent(me))}</small></p>`+review(me)+status(me)+progress(me)+birthday(me)+rewards(me)+`<p><small>${L.ask}</small></p>`+history(me)+`<div class="row"><button id="refresh">${L.refresh}</button><button id="out">${L.out}</button></div>`
   :joinForm()}
 
 // Ответ базы на действие персонала: либо обновлённая карта, либо {error}.
 function apply(res){if(res&&res.error)return err(res.error);S.found=res;render();say(t().done)}
+// Камера телефона открывает ссылку вида …/#g=1001. Карту видит только вошедший персонал.
+async function scanned(){const g=(location.hash.match(/^#g=(\d{1,12})$/)||[])[1];if(!g||!S.staff)return;
+ window.history.replaceState(null,"",location.pathname+location.search);S.found=await rpc("staff_find",{p_query:g},S.staff);render();if(!S.found)err("nf")}
 let busy=false;
 async function run(work){if(busy)return;busy=true;
  try{await work()}catch(e){if(S.tab==="s"&&(e.status===401||e.status===403||e.code==="not_staff")){setStaff(null);S.found=null;S.tab="g";render();err("staff")}else err("net")}
@@ -223,7 +264,7 @@ async function run(work){if(busy)return;busy=true;
 document.addEventListener("submit",e=>{if(e.target.method==="dialog")return;e.preventDefault();const id=e.target.id;run(async()=>{
  if(id==="join"){const typed=$("phone").value.trim(),pin=$("pin").value;
   if(S.mode==="in"&&/\p{L}/u.test(typed)){const res=await rpc("staff_login",{p_login:typed,p_password:pin});
-   if(res.error)return err(res.error);setStaff(res.token);S.tab="s";S.found=null;render();return}
+   if(res.error)return err(res.error);setStaff(res.token);S.tab="s";S.found=null;render();await scanned();return}
   const p="+"+digits(typed);let res;if(!/^[0-9]{4}$/.test(pin))return err("bad");
   if(S.mode==="in")res=await rpc("login",{p_phone:p,p_pin:pin});
   else{const y=+$("year").value,m=+$("month").value,d=+$("day").value,dt=new Date(y,m-1,d);
@@ -253,21 +294,23 @@ let prompt_;addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt
 if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)$("install").remove();
 // ---------- информация о ресторане ----------
 const I={
-ru:{head:["Кухня","Музыка","Шоу"],install:"📲 Установить на телефон",s1:"Откройте сайт в Safari и нажмите «Поделиться» (квадрат со стрелкой вверх).",s2:"Выберите «На экран „Домой“».",s3:"Нажмите «Добавить». Значок Barin появится на рабочем столе.",ok:"Понятно",route:"Проложить маршрут",start:"Начало шоу-программы",rSing:"Поёт",rDj:"За пультом",rShow:"Шоу",loto:"Ведёт Тоня. Пойте любимые хиты, зачёркивайте песни в карточке и выигрывайте подарки и призы.",ask2:"Подробности уточняйте по телефону +994 50 559 89 55.",bookDay:"Забронировать на этот вечер",events:"Афиша",run:["Живая музыка","Караоке","Караоке-лото","DJ-шоу","Шоу-балет","Тематические вечера","Дни рождения","Корпоративы"],today:"Сегодня",girls:"Рождественский девичник",book:"Забронировать стол",bookShort:"Бронь",hello:"Здравствуйте! Хочу забронировать стол.",call:"Позвонить",bname:"Ваше имя",bdate:"Дата",btime:"Время",bcount:"Гостей",bsend:"Отправить в WhatsApp",bnote:"Откроется WhatsApp с готовым сообщением. Бронь действует после ответа ресторана.",msg:(n,d,h,c)=>`Здравствуйте! Хочу забронировать стол.\nИмя: ${n}\nДата: ${d}\nВремя: ${h}\nГостей: ${c}`,menuT:"Меню",menu:"Открыть меню",aboutT:"О ресторане",about:"Barin — ресторан в центре Баку: русская и азербайджанская кухня, живая музыка, артисты и шоу-программа по вечерам.",contacts:"Контакты",addr:"Баку, ул. Самеда Вургуна, 23"},
-az:{head:["Mətbəx","Musiqi","Şou"],install:"📲 Telefona quraşdır",s1:"Saytı Safari-də açın və «Paylaş» düyməsinə basın (yuxarı oxlu kvadrat).",s2:"«Ana ekrana əlavə et» seçin.",s3:"«Əlavə et» basın. Barin ikonu ekranda görünəcək.",ok:"Aydındır",route:"Marşrut qurun",start:"Şou-proqramın başlanğıcı",rSing:"Oxuyur",rDj:"DJ pultunda",rShow:"Şou",loto:"Aparıcı Tonya. Sevimli mahnıları oxuyun, kartda mahnıların üstündən xətt çəkin, hədiyyə və mükafatlar qazanın.",ask2:"Ətraflı məlumat üçün: +994 50 559 89 55.",bookDay:"Bu axşama yer sifariş edin",events:"Afişa",run:["Canlı musiqi","Karaoke","Karaoke-loto","DJ-şou","Şou-balet","Tematik axşamlar","Ad günləri","Korporativlər"],today:"Bu gün",girls:"Milad qızlar gecəsi",book:"Masa sifariş edin",bookShort:"Rezerv",hello:"Salam! Masa sifariş etmək istəyirəm.",call:"Zəng edin",bname:"Adınız",bdate:"Tarix",btime:"Saat",bcount:"Qonaq sayı",bsend:"WhatsApp-a göndər",bnote:"Hazır mesajla WhatsApp açılacaq. Rezerv restoran cavab verdikdən sonra təsdiqlənir.",msg:(n,d,h,c)=>`Salam! Masa sifariş etmək istəyirəm.\nAd: ${n}\nTarix: ${d}\nSaat: ${h}\nQonaq sayı: ${c}`,menuT:"Menyu",menu:"Menyunu açın",aboutT:"Restoran haqqında",about:"Barin — Bakının mərkəzində restoran: rus və Azərbaycan mətbəxi, canlı musiqi, axşamlar müğənnilər və şou-proqram.",contacts:"Əlaqə",addr:"Bakı, Səməd Vurğun küçəsi, 23"}};
-// Программа из texts/Barin_lineup_1-10_yanvar.txt. Прошедшие дни скрываются сами.
-const A={sabir:["Сабир Алиев","Sabir Əliyev"],marat:["Марат Сулейманзаде","Marat Süleymanzadə"],igg:["Иггита","İggita"],shahin:["Эль Шахин и группа «Эль Банд»","El Şahin və «El Band» qrupu"],murad:["Мурад Гаджиев","Murad Hacıyev"],huseyn:["Гусейн Абдуллаев","Hüseyn Abdullayev"],riz:["DJ Riz","DJ Riz"],a1:["шоу-балет «А1»","«A1» şou-baleti"],old:["шоу-балет «Олд Баку»","«Old Baku» şou-baleti"],loto:["Караоке-лото с Тоней","Tonya ilə karaoke-loto"]};
-const EVENTS=[[1,"sabir riz a1"],[2,"marat riz a1"],[3,"igg riz old"],[4,"shahin riz a1"],[5,"murad riz old"],[6,"igg riz"],[7,"girls"],[8,"loto"],[9,"huseyn riz a1"],[10,"igg riz old"]].map(([d,a])=>[`2027-01-${String(d).padStart(2,"0")}`,a.split(" ")]);
+ru:{head:["Кухня","Музыка","Шоу"],rDress:"Дресс-код",dress:"Вечерние образы в стиле Великого Гэтсби",banqT:"Банкет или корпоратив",occ:"Повод",occs:["День рождения","Корпоратив","Юбилей","Свадьба","Другое"],wish:"Пожелания (необязательно)",banqN:"Откроется WhatsApp с готовой заявкой. Дату и условия подтвердит ресторан.",banqM:(n,o,d,c,w)=>`Здравствуйте! Хочу провести мероприятие в Barin.\nИмя: ${n}\nПовод: ${o}\nДата: ${d}\nГостей: ${c}${w?`\nПожелания: ${w}`:""}`,revT:"Были у нас?",revP:"Расскажите о вечере в Google. Это занимает минуту.",revB:"Оставить отзыв в Google",install:"📲 Установить на телефон",s1:"Откройте сайт в Safari и нажмите «Поделиться» (квадрат со стрелкой вверх).",s2:"Выберите «На экран „Домой“».",s3:"Нажмите «Добавить». Значок Barin появится на рабочем столе.",ok:"Понятно",route:"Проложить маршрут",start:"Начало шоу-программы",rSing:"Поёт",rDj:"За пультом",rShow:"Шоу",loto:"Ведёт Тоня. Пойте любимые хиты, зачёркивайте песни в карточке и выигрывайте подарки и призы.",ask2:"Подробности уточняйте по телефону +994 50 559 89 55.",bookDay:"Забронировать на этот вечер",events:"Афиша",run:["Живая музыка","Караоке","Караоке-лото","DJ-шоу","Шоу-балет","Тематические вечера","Дни рождения","Корпоративы"],today:"Сегодня",girls:"Рождественский девичник",book:"Забронировать стол",bookShort:"Бронь",hello:"Здравствуйте! Хочу забронировать стол.",call:"Позвонить",bname:"Ваше имя",bdate:"Дата",btime:"Время",bcount:"Гостей",bsend:"Отправить в WhatsApp",bnote:"Откроется WhatsApp с готовым сообщением. Бронь действует после ответа ресторана.",msg:(n,d,h,c)=>`Здравствуйте! Хочу забронировать стол.\nИмя: ${n}\nДата: ${d}\nВремя: ${h}\nГостей: ${c}`,menuT:"Меню",menu:"Открыть меню",aboutT:"О ресторане",about:"Barin — ресторан в центре Баку: русская и азербайджанская кухня, живая музыка, артисты и шоу-программа по вечерам.",contacts:"Контакты",addr:"Баку, ул. Самеда Вургуна, 23"},
+az:{head:["Mətbəx","Musiqi","Şou"],rDress:"Geyim kodu",dress:"«Böyük Qetsbi» üslubunda axşam geyimi",banqT:"Banket və ya korporativ",occ:"Münasibət",occs:["Ad günü","Korporativ","Yubiley","Toy","Digər"],wish:"İstəklər (məcburi deyil)",banqN:"Hazır müraciətlə WhatsApp açılacaq. Tarix və şərtləri restoran təsdiqləyəcək.",banqM:(n,o,d,c,w)=>`Salam! Barin-də tədbir keçirmək istəyirəm.\nAd: ${n}\nMünasibət: ${o}\nTarix: ${d}\nQonaq sayı: ${c}${w?`\nİstəklər: ${w}`:""}`,revT:"Bizdə olmusunuz?",revP:"Axşamınız haqqında Google-da yazın. Bu, bir dəqiqə çəkir.",revB:"Google-da rəy yazın",install:"📲 Telefona quraşdır",s1:"Saytı Safari-də açın və «Paylaş» düyməsinə basın (yuxarı oxlu kvadrat).",s2:"«Ana ekrana əlavə et» seçin.",s3:"«Əlavə et» basın. Barin ikonu ekranda görünəcək.",ok:"Aydındır",route:"Marşrut qurun",start:"Şou-proqramın başlanğıcı",rSing:"Oxuyur",rDj:"DJ pultunda",rShow:"Şou",loto:"Aparıcı Tonya. Sevimli mahnıları oxuyun, kartda mahnıların üstündən xətt çəkin, hədiyyə və mükafatlar qazanın.",ask2:"Ətraflı məlumat üçün: +994 50 559 89 55.",bookDay:"Bu axşama yer sifariş edin",events:"Afişa",run:["Canlı musiqi","Karaoke","Karaoke-loto","DJ-şou","Şou-balet","Tematik axşamlar","Ad günləri","Korporativlər"],today:"Bu gün",girls:"Milad qızlar gecəsi",book:"Masa sifariş edin",bookShort:"Rezerv",hello:"Salam! Masa sifariş etmək istəyirəm.",call:"Zəng edin",bname:"Adınız",bdate:"Tarix",btime:"Saat",bcount:"Qonaq sayı",bsend:"WhatsApp-a göndər",bnote:"Hazır mesajla WhatsApp açılacaq. Rezerv restoran cavab verdikdən sonra təsdiqlənir.",msg:(n,d,h,c)=>`Salam! Masa sifariş etmək istəyirəm.\nAd: ${n}\nTarix: ${d}\nSaat: ${h}\nQonaq sayı: ${c}`,menuT:"Menyu",menu:"Menyunu açın",aboutT:"Restoran haqqında",about:"Barin — Bakının mərkəzində restoran: rus və Azərbaycan mətbəxi, canlı musiqi, axşamlar müğənnilər və şou-proqram.",contacts:"Əlaqə",addr:"Bakı, Səməd Vurğun küçəsi, 23"}};
+// Программа из texts/: лайнап 1–10 января и объявление Гэтсби 13 января. Прошедшие дни скрываются сами.
+const A={sabir:["Сабир Алиев","Sabir Əliyev"],marat:["Марат Сулейманзаде","Marat Süleymanzadə"],igg:["Иггита","İggita"],shahin:["Эль Шахин и группа «Эль Банд»","El Şahin və «El Band» qrupu"],murad:["Мурад Гаджиев","Murad Hacıyev"],huseyn:["Гусейн Абдуллаев","Hüseyn Abdullayev"],riz:["DJ Riz","DJ Riz"],a1:["шоу-балет «А1»","«A1» şou-baleti"],old:["шоу-балет «Олд Баку»","«Old Baku» şou-baleti"],loto:["Караоке-лото с Тоней","Tonya ilə karaoke-loto"],gatsby:["Вечеринка Гэтсби","Qetsbi gecəsi"],joseph:["Joseph","Joseph"],freeda:["DJ Freeda","DJ Freeda"]};
+const EVENTS=[[1,"sabir riz a1"],[2,"marat riz a1"],[3,"igg riz old"],[4,"shahin riz a1"],[5,"murad riz old"],[6,"igg riz"],[7,"girls"],[8,"loto"],[9,"huseyn riz a1"],[10,"igg riz old"],[13,"gatsby igg joseph freeda a1"]].map(([d,a])=>[`2027-01-${String(d).padStart(2,"0")}`,a.split(" ")]);
 // Детали вечера: из лайнапа и объявлений. Шоу-программа всегда начинается в 20:00.
 function detail(a,n,L){
  const start=`<p><span>${L.start}</span>20:00</p>`;
  if(a[0]==="girls")return start+`<p>${L.ask2}</p>`;
  if(a[0]==="loto")return start+`<p>${L.loto}</p>`;
- return start+a.map(k=>`<p><span>${k==="riz"?L.rDj:k==="a1"||k==="old"?L.rShow:L.rSing}</span>${A[k][n]}</p>`).join("")}
+ const dress=a[0]==="gatsby"?`<p><span>${L.rDress}</span>${L.dress}</p>`:"";
+ return start+a.filter(k=>k!=="gatsby").map(k=>`<p><span>${k==="riz"||k==="freeda"?L.rDj:k==="a1"||k==="old"?L.rShow:L.rSing}</span>${A[k][n]}</p>`).join("")+dress}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function renderInfo(){const L=I[S.lang],n=S.lang==="ru"?0:1,today=iso(new Date());
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
- $("bd").min=today;
+ $("bd").min=$("qd").min=today;
+ const occ=$("qo").selectedIndex;$("qo").innerHTML=L.occs.map(o=>`<option>${o}</option>`).join("");$("qo").selectedIndex=Math.max(0,occ);
  $("barBook").href="https://wa.me/994505598955?text="+encodeURIComponent(L.hello);
  const list=EVENTS.filter(e=>e[0]>=today);
  $("h1").innerHTML=L.head.map(w=>`<span><i>${w}</i></span>`).join("");
@@ -279,6 +322,8 @@ function renderInfo(){const L=I[S.lang],n=S.lang==="ru"?0:1,today=iso(new Date()
 $("book").addEventListener("submit",e=>{e.preventDefault();e.stopPropagation();
  const d=$("bd").value.split("-").reverse().join(".");
  open("https://wa.me/994505598955?text="+encodeURIComponent(I[S.lang].msg($("bn").value.trim(),d,$("bt").value,$("bc").value)),"_blank","noopener")});
+$("banq").addEventListener("submit",e=>{e.preventDefault();e.stopPropagation();
+ open("https://wa.me/994505598955?text="+encodeURIComponent(I[S.lang].banqM($("qn").value.trim(),$("qo").value,$("qd").value.split("-").reverse().join("."),$("qc").value,$("qw").value.trim())),"_blank","noopener")});
 // Белый фон узоров убираем на canvas: SVG-фильтр для картинок iPhone не поддерживает.
 document.querySelectorAll(".hx").forEach(img=>{const s=new Image();s.crossOrigin="anonymous";
  s.onload=()=>{const c=document.createElement("canvas");c.width=s.naturalWidth;c.height=s.naturalHeight;
@@ -296,5 +341,6 @@ function matr(){const max=document.documentElement.scrollHeight-innerHeight,p=ma
 addEventListener("scroll",()=>requestAnimationFrame(matr),{passive:true});addEventListener("resize",matr);
 const seen=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");seen.unobserve(x.target)}}),{threshold:.05});
 document.querySelectorAll(".reveal").forEach(e=>seen.observe(e));
-render();renderInfo();matr();run(async()=>{await loadMe();render()});
+render();renderInfo();matr();run(async()=>{await loadMe();render();await scanned()});
+addEventListener("hashchange",()=>run(scanned));
 </script></body></html>
